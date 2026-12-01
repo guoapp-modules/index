@@ -214,15 +214,15 @@
     {
       "id": "sorani",
       "name": "青空",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "番剧 · 剧场动画 · 特摄",
       "api": 1,
       "adult": false,
       "repo": "guoapp-modules/sorani",
-      "tag": "v1.0.1",
+      "tag": "v1.0.2",
       "sha256": {
-        "manifest.json": "2a7ad59c3396a894b6a1829034e40bc226208678e770dafe6f50eb0edf9bdf9b",
-        "main.js": "1281e5b325c12407e1e438556ad63251d95e71c137501d52e2d2f919a37d4eaf"
+        "manifest.json": "819479010feb90051c5b1904113c1eb538c242653e0ad2d9e12f975d48f7cdce",
+        "main.js": "bf3ec8646db2b1d8c3bc9cc1ac774dc530018401a6d60b979b6c92219c79cb50"
       }
     },
     {
