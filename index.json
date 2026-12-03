@@ -214,15 +214,15 @@
     {
       "id": "missav",
       "name": "MissAV",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
       "repo": "guoapp-modules/missav",
-      "tag": "v1.0.1",
+      "tag": "v1.0.2",
       "sha256": {
-        "manifest.json": "a3c81f5188a0c9ef00e46f0a30a045beab5b39493ba357d94b80718cb808e524",
-        "main.js": "06774ff7d89489bdd200efd1a224b82e750eca83da25a52ad12f6b8f95134681"
+        "manifest.json": "dfde85817039ea20d390a55ad4905234e4953c4effba6034b4ab7f6dbb582457",
+        "main.js": "ab1932a66b1c931f5847d37338e59b68352b458d6990aa22c30a3192780f6e0d"
       }
     },
     {
