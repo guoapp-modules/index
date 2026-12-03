@@ -158,15 +158,15 @@
     {
       "id": "huangguoai",
       "name": "黄果 AI",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "AI 短剧",
       "api": 1,
       "adult": true,
       "repo": "guoapp-modules/huangguoai",
-      "tag": "v1.0.1",
+      "tag": "v1.0.2",
       "sha256": {
-        "manifest.json": "7439d054b4672d1dc268bacfc886650e5142531905ff0fadc363e07af67efb61",
-        "main.js": "5b9e86ac42295b94b2abe1c8ee6a09cb2d86e01e45e44809f34ecb8b1cb7c5d0"
+        "manifest.json": "a73abca26459c57fc6221b0285b6552240a7e6a24d409d07a0174ded325fb44f",
+        "main.js": "7ed6ee4cfe44126eb7fa7a4be7fcb50f0ed62f7e8033db8b239ddcc5674830ac"
       }
     },
     {
@@ -242,15 +242,15 @@
     {
       "id": "yeguo",
       "name": "野果",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "分类短剧 · 在线搜索",
       "api": 1,
       "adult": true,
       "repo": "guoapp-modules/yeguo",
-      "tag": "v1.0.1",
+      "tag": "v1.0.2",
       "sha256": {
-        "manifest.json": "fccfda9ddd69c70c3fd339e9f02be77a6b62737324b9f94460ff409c6d29755e",
-        "main.js": "d6d98cb28188ae73a04439746381a5057e920bd4682bfd730ffdd0b39402aba1"
+        "manifest.json": "8d7c1e5d2e92dcc70f37310416b1320ce595f3dba1830eef570bf665e2c934e6",
+        "main.js": "12f676e06f4ba4911a76e8780c62692d7259124bb6a03c6fa7ddfdcbae4c6a93"
       }
     }
   ]
