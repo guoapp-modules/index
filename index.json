@@ -44,6 +44,20 @@
       }
     },
     {
+      "id": "duanju-one",
+      "name": "短剧one",
+      "version": "1.0.0",
+      "description": "AI 短剧 · 分类浏览 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "guoapp-modules/duanju-one",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "551a90ba157ecccc2cd4954dc1ad6a447266e00913fa3e5129beb7bb8dc8f581",
+        "main.js": "2a1c90aae400cffb9d505abf058dbb74b57823286252de73fa9cade1e6089426"
+      }
+    },
+    {
       "id": "guipian",
       "name": "鬼片",
       "version": "1.0.1",
