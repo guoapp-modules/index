@@ -57,17 +57,19 @@ def main() -> int:
     parser.add_argument("--summary", type=Path, help="把变更说明写入此文件")
     args = parser.parse_args()
     sys.path.insert(0, str(args.checker.resolve()))
-    from check_module import problems
+    from check_module import API_VERSIONS, problems
 
     token = os.environ.get("GH_TOKEN")
     repos = json.loads((ROOT / "modules.json").read_text(encoding="utf-8"))["repos"]
     index = json.loads((ROOT / "index.json").read_text(encoding="utf-8"))
     entries = {}
     changes, warnings = [], []
+    removed = set()
     for entry in index["modules"]:
         if entry["repo"] in repos:
-            entries[entry["repo"]] = entry
-        else:
+            entries[(entry["repo"], entry["api"])] = entry
+        elif entry["repo"] not in removed:
+            removed.add(entry["repo"])
             changes.append(f"- 撤下 {entry['name']}（{entry['repo']}）")
     for repo in repos:
         trusted = repo.split("/")[0].lower() == args.trusted.lower()
@@ -77,8 +79,7 @@ def main() -> int:
         if tag is None:
             warnings.append(f"{repo}：仓库不存在或还没有 Release")
             continue
-        previous = entries.get(repo)
-        if previous and previous["tag"] == tag:
+        if any(existing["repo"] == repo and existing["tag"] == tag for existing in entries.values()):
             continue
         files = {name: download(RAW.format(repo=repo, tag=tag, file=name)) for name in FILES}
         missing = [name for name, data in files.items() if data is None]
@@ -90,17 +91,26 @@ def main() -> int:
             warnings.append(f"{repo} {tag}：" + "；".join(errors))
             continue
         entry = entry_for(repo, tag, files)
-        clash = next((other["repo"] for other in entries.values() if other["id"] == entry["id"] and other["repo"] != repo), None)
+        if entry["api"] not in API_VERSIONS:
+            warnings.append(f"{repo} {tag}：api {entry['api']} 不在支持范围内")
+            continue
+        previous = entries.get((repo, entry["api"]))
+        known = any(existing["id"] == entry["id"] for existing in entries.values())
+        clash = next((other["repo"] for other in entries.values()
+                      if other["id"] == entry["id"] and other["repo"] != repo), None)
         if clash:
             warnings.append(f"{repo} {tag}：标识 {entry['id']} 已被 {clash} 使用")
             continue
-        entries[repo] = entry
+        entries[(repo, entry["api"])] = entry
         if previous:
             changes.append(f"- {entry['name']}（{repo}）{previous['version']} → {entry['version']}，"
                            f"[代码差异](https://github.com/{repo}/compare/{previous['tag']}...{tag})")
+        elif known:
+            changes.append(f"- {entry['name']}（{repo}）新增 api {entry['api']} 版本 {entry['version']}，"
+                           f"[代码](https://github.com/{repo}/tree/{tag})")
         else:
             changes.append(f"- 上架 {entry['name']}（{repo}）{entry['version']}，[代码](https://github.com/{repo}/tree/{tag})")
-    index = {"format": FORMAT, "modules": sorted(entries.values(), key=lambda entry: entry["id"])}
+    index = {"format": FORMAT, "modules": sorted(entries.values(), key=lambda entry: (entry["id"], entry["api"]))}
     (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for warning in warnings:
         print(f"::warning::{warning}")
