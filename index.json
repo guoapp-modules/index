@@ -240,6 +240,20 @@
       }
     },
     {
+      "id": "taiquan",
+      "name": "泰圈",
+      "version": "1.0.0",
+      "description": "泰剧 · 泰影 · 华语 · 短剧",
+      "api": 2,
+      "adult": false,
+      "repo": "guoapp-modules/taiquan",
+      "tag": "v1.0.0",
+      "sha256": {
+        "manifest.json": "13c9b01f5ef990764164ba8d579f5b52e8af6ff34dcaf635b3ac75c68a2fc081",
+        "main.js": "2774ae356e9cf8b0b561fe07ad501a3c898c6b9f56b1022574d0d2e18b8d3b13"
+      }
+    },
+    {
       "id": "yeguo",
       "name": "野果",
       "version": "1.0.2",
